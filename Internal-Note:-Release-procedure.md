@@ -32,7 +32,7 @@ The CHECKLIST for making a new release is as follows:
   - [ ] (If not done already) AUTHENTICATE to Docker Hub: `docker login`
   - [ ] BUILD the image and tag it both as the latest version (default) and explicitly using the version number: `docker build -t nelyepfl/flygym -t nelyepfl/flygym:vx.x.x .` (replace version number)
   - [ ] PUSH to Docker Hub: `docker push nelyepfl/flygym`, then `docker push nelyepfl/flygym:vx.x.x` (replace version number)
-- [ ] **Cleaning up**
+- **Cleaning up**
   - [ ] REMOVE merged and deprecated branches
 
 \* The staging branch is the `dev-vx.x.x[-pre/post.x]` branch for development.
