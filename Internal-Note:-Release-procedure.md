@@ -3,7 +3,7 @@
 
 The CHECKLIST for making a new release is as follows:
 
-- [ ] **Merge staging branch\* into main**
+- **Merge staging branch\* into main**
   - [ ] On the staging branch, UPDATE version in `setup.py`. It should follow the formats `v1.2.3`, `v1.2.3-pre.4`, or `v1.2.3-post.4` depending on if it is a stable, pre-, or post-release. See [Semantic Versioning](https://semver.org/).
   - [ ] On the staging branch, UPDATE `doc/source/changelog.rst`
   - [ ] IF README.md or website homepage needs to be updated, UPDATE them**
@@ -11,14 +11,14 @@ The CHECKLIST for making a new release is as follows:
   - [ ] VERIFY that the CI workflows for the PR have all finished and are passing
   - [ ] VERIFY that someone else has reviewed the PR
   - [ ] MERGE PR
-- [ ] **Make release on GitHub**
+- **Make release on GitHub**
   - [ ] CREATE a draft release
   - [ ] SET version number to the version number in `setup.py`
   - [ ] ADD content from `changelog.rst` to the release description, MODIFY as needed
   - [ ] Use the "Generate release notes" button to automatically CREATE a list of merged PRs since the last release
   - [ ] CHECK the "Set as a pre-release" and "Set as the latest release" checkboxes.
   - [ ] PUBLISH release
-- [ ] **Push package to PyPI**
+- **Push package to PyPI**
   - [ ] CHECKOUT to the main branch: `git checkout main`
   - [ ] PULL the latest updates; VERIFY if the newly merged contents are pulled: `git pull origin main`
   - [ ] VERIFY that you are at the `flygym` root level
@@ -28,7 +28,7 @@ The CHECKLIST for making a new release is as follows:
   - [ ] VERIFY that `~/.pypirc` contains a `[flygym]` entry with password set to a PyPI API key. 
   - [ ] PUSH the package: `python -m twine upload --repository flygym --verbose dist/*`
   - [ ] IF authentication fails, check API key on pypi.org, and possibly REGENERATE one. UPDATE `~/.pypirc` accordingly. Then, REPEAT the step above (PUSH the package).
-- [ ] **Push Docker image Docker Hub**
+- **Push Docker image Docker Hub**
   - [ ] (If not done already) AUTHENTICATE to Docker Hub: `docker login`
   - [ ] BUILD the image and tag it both as the latest version (default) and explicitly using the version number: `docker build -t nelyepfl/flygym -t nelyepfl/flygym:vx.x.x .` (replace version number)
   - [ ] PUSH to Docker Hub: `docker push nelyepfl/flygym`, then `docker push nelyepfl/flygym:vx.x.x` (replace version number)
