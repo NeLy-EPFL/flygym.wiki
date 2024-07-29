@@ -30,6 +30,7 @@ The CHECKLIST for making a new release is as follows:
   - [ ] IF authentication fails, check API key on pypi.org, and possibly REGENERATE one. UPDATE `~/.pypirc` accordingly. Then, REPEAT the step above (PUSH the package).
 - **Push Docker image Docker Hub**
   - [ ] (If not done already) AUTHENTICATE to Docker Hub: `docker login`
+  - [ ] VERIFY that there are no files that should not be included in the image (except those captured by `.dockerignore`.
   - [ ] BUILD the image and tag it both as the latest version (default) and explicitly using the version number: `docker build -t nelyepfl/flygym -t nelyepfl/flygym:vx.x.x .` (replace version number)
   - [ ] PUSH to Docker Hub: `docker push nelyepfl/flygym`, then `docker push nelyepfl/flygym:vx.x.x` (replace version number)
 - **Cleaning up**
