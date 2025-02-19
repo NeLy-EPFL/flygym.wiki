@@ -4,7 +4,7 @@
 The CHECKLIST for making a new release is as follows:
 
 - **Merge staging branch\* into main**
-  - [ ] On the staging branch, UPDATE version in `setup.py`. It should follow the formats `v1.2.3`, `v1.2.3-pre.4`, or `v1.2.3-post.4` depending on if it is a stable, pre-, or post-release. Our versioning policy is [EffVer](https://jacobtomlinson.dev/effver/).
+  - [ ] On the staging branch, UPDATE version in ~~`setup.py`~~ `pyproject.toml`. It should follow the formats `v1.2.3`, `v1.2.3-pre.4`, or `v1.2.3-post.4` depending on if it is a stable, pre-, or post-release. Our versioning policy is [EffVer](https://jacobtomlinson.dev/effver/).
   - [ ] On the staging branch, UPDATE `doc/source/changelog.rst`
   - [ ] IF README.md or website homepage needs to be updated, UPDATE them**
   - [ ] CREATE PR to merge staging branch into main
@@ -13,7 +13,7 @@ The CHECKLIST for making a new release is as follows:
   - [ ] MERGE PR
 - **Make release on GitHub**
   - [ ] CREATE a draft release
-  - [ ] SET version number to the version number in `setup.py`
+  - [ ] SET version number to the version number in ~~`setup.py`~~ `pyproject.toml`
   - [ ] ADD content from `changelog.rst` to the release description, MODIFY as needed
   - [ ] Use the "Generate release notes" button to automatically CREATE a list of merged PRs since the last release
   - [ ] CHECK the "Set as a pre-release" and "Set as the latest release" checkboxes.
