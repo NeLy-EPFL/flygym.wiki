@@ -26,7 +26,7 @@ The CHECKLIST for making a new release is as follows:
   - [ ] VERIFY that you are on the correct virtual environment 
   - [ ] CREATE the wheels: ~~`python setup.py sdist bdist_wheel`~~ `poetry run python -m build`
   - [ ] VERIFY that `~/.pypirc` contains a `[flygym]` entry with password set to a PyPI API key. 
-  - [ ] PUSH the package: `python -m twine upload --repository flygym --verbose dist/*`
+  - [ ] PUSH the package: `poetry run python -m twine upload --repository flygym --verbose dist/*`
   - [ ] IF authentication fails, check API key on pypi.org, and possibly REGENERATE one. UPDATE `~/.pypirc` accordingly. Then, REPEAT the step above (PUSH the package).
 - **Push Docker image Docker Hub**
   - [ ] (If not done already) AUTHENTICATE to Docker Hub: `docker login`
