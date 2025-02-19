@@ -24,7 +24,7 @@ The CHECKLIST for making a new release is as follows:
   - [ ] VERIFY that you are at the `flygym` root level
   - [ ] REMOVE existing artifacts: `rm -rf build dist flygym.egg-info`
   - [ ] VERIFY that you are on the correct virtual environment 
-  - [ ] CREATE the wheels: `python setup.py sdist bdist_wheel`
+  - [ ] CREATE the wheels: ~~`python setup.py sdist bdist_wheel`~~ `poetry run python -m build`
   - [ ] VERIFY that `~/.pypirc` contains a `[flygym]` entry with password set to a PyPI API key. 
   - [ ] PUSH the package: `python -m twine upload --repository flygym --verbose dist/*`
   - [ ] IF authentication fails, check API key on pypi.org, and possibly REGENERATE one. UPDATE `~/.pypirc` accordingly. Then, REPEAT the step above (PUSH the package).
