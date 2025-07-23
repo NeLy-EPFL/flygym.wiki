@@ -16,7 +16,7 @@ The CHECKLIST for making a new release is as follows:
   - [ ] SET version number to the version number in ~~`setup.py`~~ `pyproject.toml`
   - [ ] ADD content from `changelog.rst` to the release description, MODIFY as needed
   - [ ] Use the "Generate release notes" button to automatically CREATE a list of merged PRs since the last release
-  - [ ] CHECK the "Set as a pre-release" and "Set as the latest release" checkboxes.
+  - [ ] VERIFY if the "Set as a pre-release" and "Set as the latest release" checkboxes are set appropriately.
   - [ ] PUBLISH release
 - **Push package to PyPI**
   - [ ] CHECKOUT to the main branch: `git checkout main`
