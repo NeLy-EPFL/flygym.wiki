@@ -44,6 +44,7 @@ The CHECKLIST for making a new release is as follows. COPY it to the PR for each
 - **Push to Docker Hub**
   - [ ] VERIFY that no edits have been made since `docker build ...`
   - [ ] PUSH the tagged images: `docker push nelyepfl/flygym, then docker push nelyepfl/flygym:vx.x.x` (change version number).
+  - [ ] VERIFY that the new version is available at https://hub.docker.com/r/nelyepfl/flygym
 - **Clean-up and make new dev branch**:
   - [ ] UPDATE `main` branch locally: `git checkout main && git pull origin main`
   - [ ] REMOVE `dev-vx.x.x` and other now merged branches locally: `git branch -d dev-vx.x.x <other> <branches> <to> <remove>` (change version number).
