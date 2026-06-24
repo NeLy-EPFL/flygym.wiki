@@ -3,15 +3,17 @@
 
 The CHECKLIST for making a new release is as follows. COPY it to the PR for each new release.
 
+## Release checklist
+
 - **Prepare for merge**
   - [ ] COPY this checklist to the PR and check the boxes accordingly.
   - [ ] VERIFY that all features branches for this version are merged into a `dev-vx.x.x` branch (change version number).
   - [ ] CREATE PR titled "Version x.x.x: XXX" that merges `dev-vx.x.x` into `main`, if it doesn't exist already (change version number).
   - [ ] VERIFY that the version number in `pyproject.toml` on the `dev-vx.x.x` branch (change version number) is updated (this version number shouldn't exist on PyPI or Docker Hub yet).
   - [ ] Sync dependencies: `uv sync --extra dev --extra examples --extra warp --extra rl`
-  - [ ] VERIFY that `CHANGELOG.md` on the `dev-vx.x.x` branch is updated (change version number).
+  - [ ] VERIFY that `docs/changelog.md` on the `dev-vx.x.x` branch is updated (change version number).
   - [ ] VERIFY that `README.md` is up-to-date.
-  - [ ] VERIFY that `CONTRIBUTORS.md` is up-to-date
+  - [ ] VERIFY that `docs/contributors.md` is up-to-date
   - [ ] VERIFY that the documentation site (`docs/`) is up-to-date.
   - [ ] VERIFY that "Open in Colab" badges in tutorial notebooks all point to the correct branch/tag (e.g., version tag). Practically, look run the following search-and-replace patterns: `@oldtag` to `@newtag`, `blob/oldtag` to `blob/newtag`.
   - [ ] PUBLISH documentation site: `bash scripts/dev/push_doc_site.sh` (follow on-terminal instructions).
@@ -44,7 +46,7 @@ The CHECKLIST for making a new release is as follows. COPY it to the PR for each
   - [ ] VERIFY that the new version is available at https://pypi.org/project/flygym
 - **Push to Docker Hub**
   - [ ] VERIFY that no edits have been made since `docker build ...`
-  - [ ] PUSH the tagged images: `docker push nelyepfl/flygym, then docker push nelyepfl/flygym:vx.x.x` (change version number).
+  - [ ] PUSH the tagged images: `docker push nelyepfl/flygym`, then `docker push nelyepfl/flygym:vx.x.x` (change version number).
   - [ ] VERIFY that the new version is available at https://hub.docker.com/r/nelyepfl/flygym
 - **Clean-up and make new dev branch**:
   - [ ] UPDATE `main` branch locally: `git checkout main && git pull origin main`
@@ -53,9 +55,9 @@ The CHECKLIST for making a new release is as follows. COPY it to the PR for each
   - [ ] CREATE dev branch for the next release: `git checkout -b dev-vy.y.y` (change version number).
   - [ ] UPDATE version in `pyproject.toml` to `y.y.y` (change version number).
   - [ ] UPDATE locked uv file: `uv sync --extra dev --extra examples --extra warp`
-  - [ ] ADD new section in `CHANGELOG.md`.
-  - [ ] COMMIT the changes: first verify that `git status` shows `pyproject.toml`, `uv.lock`, and `CHANGELOG.md` (and nothing else) as modified-but-unstaged. Then `git add .`, `git commit -m "start new branch for vy.y.y"` (change version number).
-  - [ ] PUSH new dev branch: `git push origin -u dev-vy.y.y` (change version number).
+  - [ ] ADD new section in `docs/changelog.md`.
+  - [ ] COMMIT the changes: first verify that `git status` shows `pyproject.toml`, `uv.lock`, and `docs/changelog.md` (and nothing else) as modified-but-unstaged. Then `git add .`, `git commit -m "start new branch for vy.y.y"` (change version number).
+  - [ ] PUSH new dev branch: `git push -u origin dev-vy.y.y` (change version number).
   - [ ] CREATE draft PR for the new dev branch.
   - [ ] SEND message to #neuromechfly channel on Slack.
   - [ ] UPDATE this checklist in the FlyGym wiki if you had to deviate from its current version in the release process.
