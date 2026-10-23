@@ -10,7 +10,7 @@ The CHECKLIST for making a new release is as follows. COPY it to the PR for each
   - [ ] VERIFY that all features branches for this version are merged into a `dev-vx.x.x` branch (change version number).
   - [ ] CREATE PR titled "Version x.x.x: XXX" that merges `dev-vx.x.x` into `main`, if it doesn't exist already (change version number).
   - [ ] VERIFY that the version number in `pyproject.toml` on the `dev-vx.x.x` branch (change version number) is updated (this version number shouldn't exist on PyPI or Docker Hub yet).
-  - [ ] Sync dependencies: `uv sync --extra dev --extra examples --extra warp --extra rl`
+  - [ ] Sync dependencies: `uv sync --all-extras`
   - [ ] VERIFY that `docs/changelog.md` on the `dev-vx.x.x` branch is updated (change version number).
   - [ ] VERIFY that `README.md` is up-to-date.
   - [ ] VERIFY that `docs/contributors.md` is up-to-date
