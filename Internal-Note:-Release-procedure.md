@@ -1,64 +1,53 @@
-> [!NOTE] 
+> [!NOTE]
 > This is an internal note for NeuroMechFly developers.
 
-The CHECKLIST for making a new release is as follows. COPY it to the PR for each new release.
+The CHECKLIST for making a new release is as follows. `scripts/dev/start_next_dev.sh` and `scripts/dev/prepare_release.sh` post it as a comment on the release PR automatically, so keep everything after the "Release checklist" heading suitable for a PR comment.
+
+## One-time setup
+
+These only need to be done once per repository:
+
+- PyPI: on the flygym project's publishing settings, add a trusted publisher with owner `NeLy-EPFL`, repository `flygym`, workflow `release.yml`, and environment `pypi`. No PyPI token is needed afterwards.
+- GitHub: add the repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (a Docker Hub access token with write access to `nelyepfl/flygym`).
+- Optional: in the repository settings, add required reviewers to the `pypi` environment so that the PyPI upload waits for manual approval.
+
+Locally, you need `uv` and the GitHub CLI (`gh`), logged in (`gh auth login`) with an account that has write access to the repository. The scripts check this before doing anything. Docker is no longer needed locally.
 
 ## Release checklist
 
 - **Prepare for merge**
-  - [ ] COPY this checklist to the PR and check the boxes accordingly.
-  - [ ] VERIFY that all features branches for this version are merged into a `dev-vx.x.x` branch (change version number).
-  - [ ] CREATE PR titled "Version x.x.x: XXX" that merges `dev-vx.x.x` into `main`, if it doesn't exist already (change version number).
-  - [ ] VERIFY that the version number in `pyproject.toml` on the `dev-vx.x.x` branch (change version number) is updated (this version number shouldn't exist on PyPI or Docker Hub yet).
-  - [ ] Sync dependencies: `uv sync --all-extras`
-  - [ ] VERIFY that `docs/changelog.md` on the `dev-vx.x.x` branch is updated (change version number).
+  - [ ] VERIFY that all feature branches for this version are merged into the `dev-vx.x.x` branch (change version number).
+  - [ ] VERIFY that `docs/changelog.md` on the `dev-vx.x.x` branch is updated, including the `### Contributors` section. This section becomes the top of the GitHub release notes.
   - [ ] VERIFY that `README.md` is up-to-date.
-  - [ ] VERIFY that `docs/contributors.md` is up-to-date
+  - [ ] VERIFY that `docs/contributors.md` is up-to-date.
   - [ ] VERIFY that the documentation site (`docs/`) is up-to-date.
-  - [ ] VERIFY that "Open in Colab" badges in tutorial notebooks all point to the correct branch/tag (e.g., version tag). Practically, look run the following search-and-replace patterns: `@oldtag` to `@newtag`, `blob/oldtag` to `blob/newtag`.
-  - [ ] EXECUTE all notebooks with `uv run bash scripts/dev/run_notebooks.sh tutorials/*.ipynb` and check the executed notebook for errors.
-  - [ ] PUBLISH documentation site: `bash scripts/dev/push_doc_site.sh` (follow on-terminal instructions).
-  - [ ] VERIFY that you are at the repository root level on the `dev-vx.x.x` branch (change version number).
-  - [ ] RUN all tests locally: `uv run pytest`
-  - [ ] VERIFY that all files are properly formatted: `uv run ruff format --check .` (and `uv run ruff format .` as needed)
-  - [ ] VERIFY that all files are properly linted: `uv run ruff check .` (and `uv run ruff check --fix .` as needed). Fix remaining lint violations, or add ignore rules to `pyproject.toml`, or add `# noqa: <rule code>` to specific lines in case of one-off exceptions.
-  - [ ] PUSH the dev branch: `git push origin dev-vx.x.x` (change version number).
-- **Dry-run for PyPI and Docker Hub pushes**
-  - [ ] ENSURE that all CI workflows pass on the latest commit on `dev-vx.x.x` (change version number).
-  - [ ] REMOVE existing build artifacts: `rm -rf build/ dist/ flygym.egg-info/` (do not remove `_build` which contains `CNAME` for the docs site).
-  - [ ] BUILD wheels (but don't push yet): `uv build`
-  - [ ] VERIFY the wheels are successfully built and located in the `dist/` directory: `ls dist/`
-  - [ ] VERIFY that the directory contains no files that should not be included in the Docker image (except those in `.dockerignore`).
-  - [ ] BUILD Docker image (but don't push yet): `docker build -t nelyepfl/flygym -t nelyepfl/flygym:vx.x.x .` (change version number).
+  - [ ] RUN `bash scripts/dev/prepare_release.sh x.x.x` on the `dev-vx.x.x` branch (change version number). It is safe to rerun, e.g. after editing the changelog. The script:
+    - checks that `gh` is installed, logged in, and has write access to the repository,
+    - sets the version in `pyproject.toml` and syncs dependencies (`uv sync --all-extras`),
+    - points the "Open in Colab" badges and `pip install` lines in `tutorials/` to the `vx.x.x` tag, and lists the notebooks it changed,
+    - checks formatting and linting with ruff, that the version is not on PyPI yet, and that the changelog has a section for it,
+    - optionally executes all tutorial notebooks and runs all tests locally, including the GPU tests that CI skips (answer `y` unless you have just done so),
+    - asks for confirmation, then commits the changes,
+    - asks for confirmation, then pushes the branch,
+    - opens the PR from `dev-vx.x.x` into `main` with this checklist as a comment if no PR exists (after asking), or marks the existing draft PR as ready for review.
+  - [ ] VERIFY that the executed notebooks contain no errors.
+  - [ ] PUBLISH documentation site: `bash scripts/dev/push_doc_site.sh x.x.x` (change version number; follow on-terminal instructions).
+  - [ ] ENSURE that all CI workflows pass on the PR. The "Release" workflow runs the release readiness checks (ruff, version, changelog, tutorial links) and dry-run builds of the wheel and the Docker image. It skips draft PRs, so it only runs once the PR is ready for review.
 - **Make release on GitHub**
   - [ ] MERGE PR.
-  - [ ] CREATE a draft release using the version number in `pyproject.toml`.
-  - [ ] CREATE automatically generated release notes using the "Generate release notes" button.
-  - [ ] ADD content from `CHANGELOG.md` to the release description.
-  - [ ] MODIFY release note as needed (no need to include list of contributors; GitHub will do it later automatically).
-  - [ ] ADD a ``## Contributors` section to the release note and add contributors' GitHub handles 
-  - [ ] VERIFY if the "Pre-release" and "Latest release" checkboxes are set appropriately.
-  - [ ] PUBLISH release.
-- **Push to PyPI**
-  - [ ] VERIFY that no edits have been made since `uv build`
-  - [ ] PUSH the package: either:
-    - set the `UV_PUBLISH_TOKEN` environment variable to a valid PyPI token and run `uv publish`, or
-    - run `uv publish --token <token here>`. In this case, be sure to remove this line from `~/.bash_history` or `~/.zsh_history`, etc to prevent leak of the PyPI token. Alternatively, set separate environment variables in different shell init scripts and run, e.g., `uv publish --token $PYPI_TOKEN_FLYGYM`.
-  - [ ] VERIFY that the new version is available at https://pypi.org/project/flygym
-- **Push to Docker Hub**
-  - [ ] VERIFY that no edits have been made since `docker build ...`
-  - [ ] PUSH the tagged images: `docker push nelyepfl/flygym`, then `docker push nelyepfl/flygym:vx.x.x` (change version number).
-  - [ ] VERIFY that the new version is available at https://hub.docker.com/r/nelyepfl/flygym
-- **Clean-up and make new dev branch**:
-  - [ ] UPDATE `main` branch locally: `git checkout main && git pull origin main`
-  - [ ] REMOVE `dev-vx.x.x` and other now merged branches locally: `git branch -d dev-vx.x.x <other> <branches> <to> <remove>` (change version number).
-  - [ ] REMOVE `dev-vx.x.x` and other now merged branches on the GitHub repo.
-  - [ ] CREATE dev branch for the next release: `git checkout -b dev-vy.y.y` (change version number).
-  - [ ] UPDATE version in `pyproject.toml` to `y.y.y` (change version number).
-  - [ ] UPDATE locked uv file: `uv sync --extra dev --extra examples --extra warp`
-  - [ ] ADD new section in `docs/changelog.md`.
-  - [ ] COMMIT the changes: first verify that `git status` shows `pyproject.toml`, `uv.lock`, and `docs/changelog.md` (and nothing else) as modified-but-unstaged. Then `git add .`, `git commit -m "start new branch for vy.y.y"` (change version number).
-  - [ ] PUSH new dev branch: `git push -u origin dev-vy.y.y` (change version number).
-  - [ ] CREATE draft PR for the new dev branch.
+  - [ ] RUN `bash scripts/dev/draft_release.sh x.x.x` (change version number). It checks that `main` has version `x.x.x` and a changelog section for it, then creates (after asking) or updates a draft GitHub release targeting `main`, with the changelog section followed by GitHub's generated release notes. GitHub creates the `vx.x.x` tag on `main` when the release is published.
+  - [ ] EDIT the draft release notes as needed. In particular, convert MkDocs admonitions (`!!! danger "..."`) to GitHub alerts (`> [!CAUTION]`). If the changelog changed after the last run of `draft_release.sh`, rerun it (this overwrites the notes) or edit the notes by hand.
+  - [ ] VERIFY that the "Set as a pre-release" and "Set as the latest release" checkboxes are set appropriately. The script sets "pre-release" for a/b/rc versions. "Latest release" also decides whether the Docker image is tagged `latest`; uncheck it e.g. for a patch release of an older version line.
+  - [ ] PUBLISH release. This triggers the "Release" workflow, which checks that the tag matches the package version, builds the wheel and the Docker image from the tag, pushes the image to Docker Hub (`vx.x.x`, plus `latest` if this is now the latest release), and finally uploads the wheel to PyPI.
+  - [ ] VERIFY that the "Release" workflow succeeded and that the new version is available at https://pypi.org/project/flygym and https://hub.docker.com/r/nelyepfl/flygym.
+- **Clean-up and make new dev branch**
+  - [ ] REMOVE `dev-vx.x.x` and other now merged branches locally (`git branch -d dev-vx.x.x <other> <branches> <to> <remove>`) and on the GitHub repo (change version number).
+  - [ ] RUN `bash scripts/dev/start_next_dev.sh y.y.y` (change version number). The script:
+    - checks that `gh` is installed, logged in, and has write access to the repository,
+    - updates `main` from `origin` and checks that the `vx.x.x` tag exists,
+    - creates the `dev-vy.y.y` branch, sets the version in `pyproject.toml`, and syncs dependencies (`uv sync --extra dev --extra examples --extra warp`),
+    - adds a new section to `docs/changelog.md`,
+    - checks that only `pyproject.toml`, `uv.lock`, and `docs/changelog.md` changed, then commits,
+    - asks for confirmation, then pushes the branch and opens a draft PR from `dev-vy.y.y` into `main` with this checklist as a comment.
   - [ ] SEND message to #neuromechfly channel on Slack.
   - [ ] UPDATE this checklist in the FlyGym wiki if you had to deviate from its current version in the release process.
