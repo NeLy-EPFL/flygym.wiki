@@ -30,7 +30,7 @@ Locally, you need `uv` and the GitHub CLI (`gh`), logged in (`gh auth login`) wi
     - optionally executes all tutorial notebooks and runs all tests locally, including the GPU tests that CI skips (answer `y` unless you have just done so),
     - asks for confirmation, then commits the changes,
     - asks for confirmation, then pushes the branch,
-    - copies this checklist as a reply to the PR from `dev-vx.x.x` into `main` (creating it if it doesn't exist), and marks the PR as ready for review.
+    - create a PR from `dev-vx.x.x` into `main` if one doesn't exist already and marks the PR as ready for review.
   - [ ] VERIFY that the executed notebooks contain no errors.
   - [ ] PUBLISH documentation site: `bash scripts/dev/push_doc_site.sh x.x.x` (change version number; follow on-terminal instructions).
   - [ ] ENSURE that all CI workflows pass on the PR. The "Release" workflow runs the release readiness checks (ruff, version, changelog, tutorial links) and dry-run builds of the wheel and the Docker image. It skips draft PRs, so it only runs once the PR is ready for review.
