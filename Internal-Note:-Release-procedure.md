@@ -16,6 +16,7 @@ The CHECKLIST for making a new release is as follows. COPY it to the PR for each
   - [ ] VERIFY that `docs/contributors.md` is up-to-date
   - [ ] VERIFY that the documentation site (`docs/`) is up-to-date.
   - [ ] VERIFY that "Open in Colab" badges in tutorial notebooks all point to the correct branch/tag (e.g., version tag). Practically, look run the following search-and-replace patterns: `@oldtag` to `@newtag`, `blob/oldtag` to `blob/newtag`.
+  - [ ] EXECUTE all notebooks with `uv run bash scripts/dev/run_notebooks.sh tutorials/*.ipynb` and check the executed notebook for errors.
   - [ ] PUBLISH documentation site: `bash scripts/dev/push_doc_site.sh` (follow on-terminal instructions).
   - [ ] VERIFY that you are at the repository root level on the `dev-vx.x.x` branch (change version number).
   - [ ] RUN all tests locally: `uv run pytest`
