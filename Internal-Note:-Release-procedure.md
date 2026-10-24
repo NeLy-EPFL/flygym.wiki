@@ -32,8 +32,8 @@ Locally, you need `uv` and the GitHub CLI (`gh`), logged in (`gh auth login`) wi
     - asks for confirmation, then pushes the branch,
     - create a PR from `dev-vx.x.x` into `main` if one doesn't exist already and marks the PR as ready for review.
   - [ ] VERIFY that the executed notebooks contain no errors.
-  - [ ] PUBLISH documentation site: `bash scripts/dev/push_doc_site.sh x.x.x` (change version number; follow on-terminal instructions).
   - [ ] ENSURE that all CI workflows pass on the PR. The "Release" workflow runs the release readiness checks (ruff, version, changelog, tutorial links) and dry-run builds of the wheel and the Docker image. It skips draft PRs, so it only runs once the PR is ready for review.
+  - [ ] PUBLISH documentation site: `bash scripts/dev/push_doc_site.sh x.x.x` (change version number; follow on-terminal instructions).
 - **Make release on GitHub**
   - [ ] MERGE PR.
   - [ ] RUN `bash scripts/dev/draft_release.sh x.x.x` (change version number). It checks that `main` has version `x.x.x` and a changelog section for it, then creates (after asking) or updates a draft GitHub release targeting `main`, with the changelog section followed by GitHub's generated release notes. GitHub creates the `vx.x.x` tag on `main` when the release is published.
