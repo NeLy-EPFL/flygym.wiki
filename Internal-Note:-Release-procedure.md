@@ -16,6 +16,7 @@ Locally, you need `uv` and the GitHub CLI (`gh`), logged in (`gh auth login`) wi
 ## Release checklist
 
 - **Prepare for merge**
+  - [ ] COPY this checklist as a reply to the PR
   - [ ] VERIFY that all feature branches for this version are merged into the `dev-vx.x.x` branch (change version number).
   - [ ] VERIFY that `docs/changelog.md` on the `dev-vx.x.x` branch is updated, including the `### Contributors` section. This section becomes the top of the GitHub release notes.
   - [ ] VERIFY that `README.md` is up-to-date.
